@@ -1,8 +1,15 @@
 import os
+# Copy the prepared entry image to the output directory.
 import shutil
-# Saturday 5 December 2026, the world in one day.
+from pathlib import Path
 
-src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
-out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-os.makedirs(out, exist_ok=True)
-shutil.copyfile(src, os.path.join(out, "entry.png"))
+
+def main() -> None:
+    source = Path(__file__).resolve().parent / "entry.png"
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(source, output_dir / "entry.png")
+
+
+if __name__ == "__main__":
+    main()
